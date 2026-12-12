@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNN | Neuroplastic AI SDK</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root { --bg: #ffffff; --text: #0a0a0a; --muted: #737373; --border: #e5e5e5; --surface: #fafafa; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; font-size: 15px; }
+.container { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.logo { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.logo svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 18px; }
+.nav-links a:hover { color: var(--text); }
+.btn { padding: 9px 18px; background: var(--text); color: #fff; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 500; border: none; cursor: pointer; font-family: inherit; }
+.hero { text-align: center; padding: 60px 0 40px; }
+.hero h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px; }
+.hero p { font-size: 16px; color: var(--muted); max-width: 520px; margin: 0 auto 32px; }
+.signup { max-width: 420px; margin: 0 auto; background: var(--surface); padding: 24px; border-radius: 12px; border: 1px solid var(--border); text-align: left; }
+.signup h3 { font-size: 15px; margin-bottom: 14px; }
+.signup label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+.signup input { width: 100%; padding: 13px; border: 1px solid var(--border); border-radius: 6px; font-size: 15px; margin-bottom: 14px; font-family: inherit; outline: none; }
+.signup input:focus { border-color: var(--text); }
+.signup button { width: 100%; padding: 13px; font-size: 15px; }
+.result { margin-top: 16px; padding: 14px; background: #0a0a0a; color: #fff; border-radius: 6px; font-family: 'SF Mono', Monaco, monospace; font-size: 13px; word-break: break-all; display: none; }
+.features { padding: 50px 0; border-top: 1px solid var(--border); margin-top: 50px; }
+.sec-title { font-size: 18px; font-weight: 600; margin-bottom: 24px; text-align: center; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:42px}}
+.card { border: 1px solid var(--border); border-radius: 8px; padding: 20px; background: var(--surface); }
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.card-header svg { width: 18px; height: 18px; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.card h3 { font-size: 15px; font-weight: 600; }
+.card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.code { background: #0a0a0a; color: #f4f4f5; padding: 18px; border-radius: 8px; font-family: 'SF Mono', Monaco, monospace; font-size: 12px; overflow-x: auto; line-height: 1.7; margin-top: 20px; }
+footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; font-size: 12px; color: var(--muted); margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+    <div class="logo">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        DNN
+    </div>
+    <div class="nav-links">
+        <a href="#f">Features</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Neuroplastic AI,<br>Deployed as a Service.</h1>
+    <p>DNN brings dynamic, self-adapting neural networks to the cloud. Build models that grow and prune on the fly, secured by cryptographic secret sharing, and deployed with a single API call.</p>
+    
+    <div class="signup">
+        <h3>Get Your Free API Key</h3>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@company.com">
+        <button id="btn" class="btn">Generate API Key</button>
+        <div id="res" class="result"></div>
+    </div>
+</section>
+
+<section id="f" class="features">
+    <h2 class="sec-title">Built for the Edge</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="card-header">
+                <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <h3>Dynamic Topology</h3>
+            </div>
+            <p>Inspired by Adaptive Resonance Theory, our engine spawns neurons when confused and prunes them when redundant. Your model's architecture evolves with your data in real time.</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <h3>Online Learning</h3>
+            </div>
+            <p>Zero epochs. Zero batches. DNN updates weights in milliseconds after every single observation using adaptive momentum, similar to modern online ML frameworks.</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <h3>Cryptographic Security</h3>
+            </div>
+            <p>Your model weights are never stored in plain text. We use Shamir's Secret Sharing to split and secure neural states across distributed nodes.</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                <h3>Persistent Memory</h3>
+            </div>
+            <p>Stateless compute, stateful memory. Every brain is automatically persisted to a secure cloud database, surviving server restarts and scaling infinitely.</p>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2 class="sec-title">Quick Start</h2>
+    <div class="code">from dnn import DNNClient<br><br>client = DNNClient(api_key="dnn_...")<br>brain = client.create_brain(3, 3)<br>brain.learn([0.5, 0.2, 0.8], target_idx=0)<br>client.save_brain(brain)</div>
+</section>
+
+<footer>The future of AI is dynamic. We are building the infrastructure for that revolution.<br>&copy; 2026 HYNAWEB. Built by Harun.</footer>
+</div>
+
+<script>
+document.getElementById('btn').onclick=function(){
+var e=document.getElementById('email').value.trim();
+if(!e)return alert('Enter an email');
+this.innerText='Generating...';
+fetch('https://dnn-94of.onrender.com/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e})})
+.then(r=>r.json()).then(d=>{
+if(d.api_key){var r=document.getElementById('res');r.style.display='block';r.innerText='SUCCESS: '+d.api_key;this.innerText='Generate API Key';}
+else{alert(d.error||'Failed');this.innerText='Generate API Key';}
+}).catch(x=>{alert('Error: '+x.message);this.innerText='Generate API Key';});
+};
+</script>
+</body>
+</html>
