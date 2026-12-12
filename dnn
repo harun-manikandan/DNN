@@ -1,0 +1,32 @@
+#!/data/data/com.termux/files/usr/bin/python3
+import sys
+import os
+
+# If the first argument is a python file, execute it with DNN context
+if len(sys.argv) > 1 and sys.argv[1].endswith('.py'):
+    script_file = sys.argv[1]
+    if not os.path.exists(script_file):
+        print(f"❌ Error: File '{script_file}' not found.")
+        sys.exit(1)
+    
+    # Inject DNN SDK into the script's environment
+    import dnn_sdk
+    script_globals = {
+        '__name__': '__main__',
+        '__file__': script_file,
+        'dnn': dnn_sdk,
+        'engine': dnn_sdk.load_engine(),
+        'sync': dnn_sdk.sync_to_cloud
+    }
+    
+    # Clean up argv so the script only sees its own arguments (like --train)
+    sys.argv = [script_file] + sys.argv[2:]
+    
+    print(f"🚀 DNN Framework: Executing '{script_file}'...\n")
+    with open(script_file, 'r') as f:
+        exec(f.read(), script_globals)
+        
+else:
+    # Fallback to standard platform CLI (train, serve, etc.)
+    from agi_platform import main
+    main()

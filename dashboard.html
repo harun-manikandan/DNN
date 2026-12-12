@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNN Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #0a0a0f; color: #e0e0e0; min-height: 100vh; }
+        
+        #loginScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0a0f; display: flex; align-items: center; justify-content: center; z-index: 100; }
+        .login-box { background: #13131f; padding: 30px; border-radius: 12px; border: 1px solid #333; width: 90%; max-width: 350px; text-align: center; }
+        .login-box h1 { color: #764ba2; margin-bottom: 20px; font-size: 1.8em; }
+        input { width: 100%; padding: 12px; background: #0a0a0f; border: 1px solid #333; color: #fff; border-radius: 6px; margin-bottom: 15px; font-size: 1em; }
+        button { width: 100%; padding: 12px; background: #764ba2; border: none; color: #fff; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 1em; }
+        
+        #dashboard { display: none; padding: 15px; max-width: 1000px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .header h2 { color: #764ba2; }
+        .logout-btn { background: transparent; border: 1px solid #333; width: auto; padding: 6px 12px; font-size: 0.9em; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+        .stat-card { background: #13131f; padding: 15px; border-radius: 8px; border: 1px solid #333; text-align: center; }
+        .stat-card h3 { color: #888; font-size: 0.75em; margin-bottom: 5px; text-transform: uppercase; }
+        .stat-card .val { font-size: 1.5em; font-weight: bold; color: #667eea; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; } }
+        
+        .panel { background: #13131f; padding: 15px; border-radius: 8px; border: 1px solid #333; }
+        .panel h3 { color: #667eea; margin-bottom: 10px; font-size: 1.1em; }
+        
+        .brain-list { list-style: none; max-height: 250px; overflow-y: auto; }
+        .brain-item { display: flex; justify-content: space-between; padding: 10px; background: #0a0a0f; border-radius: 6px; margin-bottom: 6px; cursor: pointer; }
+        .brain-item:hover { background: #1a1a2e; }
+        .brain-item.active { border: 1px solid #764ba2; }
+        .meta { font-size: 0.8em; color: #888; margin-top: 3px; }
+
+        canvas { width: 100%; height: 300px; background: #0a0a0f; border-radius: 6px; display: block; }
+        #viz-info { text-align: center; margin-top: 8px; color: #888; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+
+    <div id="loginScreen">
+        <div class="login-box">
+            <h1>🧠 DNN</h1>
+            <p style="color: #888; margin-bottom: 15px; font-size: 0.9em;">Enter API Key</p>
+            <input type="text" id="apiKeyInput" placeholder="dnn_...">
+            <button onclick="doLogin()">Login</button>
+        </div>
+    </div>
+
+    <div id="dashboard">
+        <div class="header">
+            <h2>Control Center</h2>
+            <button class="logout-btn" onclick="doLogout()">Logout</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card"><h3>Used</h3><div class="val" id="sUsed">0</div></div>
+            <div class="stat-card"><h3>Left</h3><div class="val" id="sLeft">1000</div></div>
+            <div class="stat-card"><h3>Brains</h3><div class="val" id="sCount">0</div></div>
+        </div>
+
+        <div class="grid">
+            <div class="panel">
+                <h3>💾 Saved Brains</h3>
+                <ul class="brain-list" id="bList"><li style="color:#888; text-align:center; padding:20px;">Loading...</li></ul>
+            </div>
+            <div class="panel">
+                <h3>🕸️ Network View</h3>
+                <canvas id="netCanvas"></canvas>
+                <div id="viz-info">Select a brain</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let KEY = localStorage.getItem('dnn_key');
+        let curBrain = null;
+        let animId = null;
+
+        if (KEY) { document.getElementById('apiKeyInput').value = KEY; doLogin(); }
+
+        async function doLogin() {
+            KEY = document.getElementById('apiKeyInput').value.trim();
+            if (!KEY) return alert('Enter key');
+            
+            try {
+                // USE RELATIVE URL HERE!
+                const r = await fetch('/validate', { headers: { 'Authorization': 'Bearer ' + KEY } });
+                const d = await r.json();
+                if (d.valid) {
+                    localStorage.setItem('dnn_key', KEY);
+                    document.getElementById('loginScreen').style.display = 'none';
+                    document.getElementById('dashboard').style.display = 'block';
+                    loadDash();
+                } else { alert('Bad key'); }
+            } catch (e) { alert('Server error: ' + e.message); }
+        }
+
+        function doLogout() { localStorage.removeItem('dnn_key'); location.reload(); }
+
+        async function loadDash() {
+            const u = await (await fetch('/usage', { headers: { 'Authorization': 'Bearer ' + KEY } })).json();
+            document.getElementById('sUsed').innerText = u.steps_used;
+            document.getElementById('sLeft').innerText = u.quota - u.steps_used;
+
+            const b = await (await fetch('/brains', { headers: { 'Authorization': 'Bearer ' + KEY } })).json();
+            document.getElementById('sCount').innerText = b.brains.length;
+            
+            const list = document.getElementById('bList');
+            list.innerHTML = '';
+            if (!b.brains.length) { list.innerHTML = '<li style="color:#888; text-align:center; padding:20px;">No brains yet</li>'; return; }
+
+            b.brains.forEach(br => {
+                const li = document.createElement('li');
+                li.className = 'brain-item';
+                li.innerHTML = `<div><b style="color:#667eea">${br.id}</b><div class="meta">${br.neurons} neurons • ${br.steps} steps</div></div><div>→</div>`;
+                li.onclick = () => loadViz(br.id, li);
+                list.appendChild(li);
+            });
+        }
+
+        async function loadViz(id, el) {
+            document.querySelectorAll('.brain-item').forEach(x => x.classList.remove('active'));
+            el.classList.add('active');
+            const d = await (await fetch('/brain/' + id, { headers: { 'Authorization': 'Bearer ' + KEY } })).json();
+            curBrain = d.brain;
+            draw();
+        }
+
+        function draw() {
+            if (!curBrain) return;
+            const c = document.getElementById('netCanvas');
+            const ctx = c.getContext('2d');
+            c.width = c.offsetWidth; c.height = c.offsetHeight;
+            
+            const L = [curBrain.input_size, curBrain.hidden.length, curBrain.output_size];
+            const X = [c.width * 0.2, c.width * 0.5, c.width * 0.8];
+            const nodes = [];
+
+            for (let l = 0; l < 3; l++) {
+                const sp = c.height / (L[l] + 1);
+                for (let i = 0; i < L[l]; i++) nodes.push({ l, x: X[l], y: sp * (i + 1) });
+            }
+
+            document.getElementById('viz-info').innerText = `${L[0]} In → ${L[1]} Hidden → ${L[2]} Out`;
+            let t = 0;
+
+            function loop() {
+                ctx.clearRect(0, 0, c.width, c.height);
+                t += 0.05;
+                
+                // Lines
+                ctx.lineWidth = 1;
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = 0; j < nodes.length; j++) {
+                        if (nodes[j].l === nodes[i].l + 1) {
+                            ctx.strokeStyle = `rgba(118, 75, 162, ${0.1 + 0.2 * Math.sin(t + i + j)})`;
+                            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+                        }
+                    }
+                }
+                // Dots
+                for (const n of nodes) {
+                    const r = n.l === 1 ? 8 : 12;
+                    const col = n.l === 0 ? '#667eea' : (n.l === 1 ? '#764ba2' : '#feca57');
+                    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fill();
+                }
+                animId = requestAnimationFrame(loop);
+            }
+            if (animId) cancelAnimationFrame(animId);
+            loop();
+        }
+    </script>
+</body>
+</html>

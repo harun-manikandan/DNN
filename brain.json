@@ -1,0 +1,33 @@
+{
+  "num_inputs": 2,
+  "next_id": 4,
+  "neurons": [
+    {
+      "id": 1,
+      "weights": [
+        -0.07033525358805462,
+        0.0191901860091596
+      ],
+      "bias": 0.0,
+      "active": true
+    },
+    {
+      "id": 2,
+      "weights": [
+        0.60625,
+        0.67
+      ],
+      "bias": 0.7125,
+      "active": true
+    },
+    {
+      "id": 3,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "bias": 0.5,
+      "active": true
+    }
+  ]
+}
