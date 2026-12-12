@@ -1,7 +1,7 @@
 # 🧠 DNN (Dynamic Neural Network) SDK
 
 **World's First Neuroplastic ML Model with On-Spot Learning**  
-**Organization:** [HYNAWEB](https://hynaweb.com)  
+**Organization:** [hynaweb](https://hynaweb.vercel.all) 
 **Version:** 1.0.0-Beta  
 
 ---
