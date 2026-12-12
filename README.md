@@ -1,6 +1,6 @@
 # 🧠 DNN (Dynamic Neural Network) SDK
 
-**World's First Neuroplastic ML Model with On-Spot Learning**  
+**DNN is the first API-first, cloud-synced, and cryptographically secured neuroplastic SDK designed for indie developers.**  
 **Organization:** [hynaweb](https://hynaweb.vercel.app) 
 
 **Version:** 1.0.0-Beta  
