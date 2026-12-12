@@ -1,0 +1,8 @@
+setup.py
+dnn/__init__.py
+dnn/client.py
+dnn/engine.py
+dnn.egg-info/PKG-INFO
+dnn.egg-info/SOURCES.txt
+dnn.egg-info/dependency_links.txt
+dnn.egg-info/top_level.txt

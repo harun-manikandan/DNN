@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: dnn
+Version: 1.0.0
+Summary: Dynamic Neural Network - World's first neuroplastic ML model
+Home-page: https://hynaweb.ai
+Author: Harun
+Author-email: founder@hynaweb.ai
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.7
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: home-page
+Dynamic: requires-python
+Dynamic: summary

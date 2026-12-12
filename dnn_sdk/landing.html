@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>DNN | Dynamic Neural Network SDK</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root { --bg: #ffffff; --text: #0a0a0a; --muted: #737373; --border: #e5e5e5; --surface: #fafafa; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.logo-area { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.logo-img { height: 32px; width: auto; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 20px; }
+.nav-links a:hover { color: var(--text); }
+.btn { padding: 10px 20px; background: var(--text); color: #fff; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 500; border: none; cursor: pointer; }
+
+.hero { text-align: center; padding: 80px 0 60px; }
+.hero h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
+.hero p { font-size: 18px; color: var(--muted); max-width: 500px; margin: 0 auto 40px; }
+
+/* MASSIVE SIGN UP BOX */
+.signup-section { max-width: 450px; margin: 0 auto; background: var(--surface); padding: 30px; border-radius: 12px; border: 1px solid var(--border); text-align: left; }
+.signup-section h3 { font-size: 16px; margin-bottom: 16px; }
+.signup-section label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.signup-section input { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 16px; margin-bottom: 16px; font-family: inherit; outline: none; }
+.signup-section input:focus { border-color: var(--text); }
+.signup-section button { width: 100%; padding: 14px; font-size: 16px; }
+.api-result { margin-top: 20px; padding: 16px; background: #0a0a0a; color: #00ff00; border-radius: 6px; font-family: monospace; font-size: 14px; word-break: break-all; display: none; }
+
+.features { padding: 60px 0; border-top: 1px solid var(--border); margin-top: 60px; }
+.section-title { font-size: 20px; font-weight: 600; margin-bottom: 30px; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.feature-card { border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+.feature-card h3 { font-size: 15px; margin-bottom: 8px; }
+.feature-card p { font-size: 13px; color: var(--muted); }
+footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; font-size: 12px; color: var(--muted); margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="container">
+    <nav>
+        <div class="logo-area">
+            <img src="/static/logo.png" alt="DNN Logo" class="logo-img">
+            <span>DNN</span>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>The World's First<br>Neuroplastic AI SDK</h1>
+        <p>DNN is a dynamic neural network that grows, prunes, and adapts on the fly. No static weights. No batches.</p>
+        
+        <div class="signup-section">
+            <h3>Get Your Free API Key</h3>
+            <label for="email">Email Address</label>
+            <input id="email" type="email" placeholder="founder@hynaweb.ai">
+            <button id="signup-btn" class="btn">Generate API Key</button>
+            <div id="api-result" class="api-result"></div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2 class="section-title">Built for the Edge</h2>
+        <div class="grid">
+            <div class="feature-card">
+                <h3>Dynamic Architecture</h3>
+                <p>Neurons spawn when the model is confused and prune when redundant. The topology evolves with your data.</p>
+            </div>
+            <div class="feature-card">
+                <h3>On-The-Fly Learning</h3>
+                <p>Zero epochs. Zero batches. DNN updates weights in milliseconds after every observation.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Cryptographic Security</h3>
+                <p>Integrated Shamir's Secret Sharing ensures neural weights and API keys are split and secured.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>&copy; 2026 HYNAWEB. All rights reserved. Built by Harun.</footer>
+</div>
+
+<script>
+document.getElementById('signup-btn').onclick = function() {
+    const email = document.getElementById('email').value.trim();
+    if (!email) return alert('Please enter an email');
+    
+    this.innerText = 'Generating...';
+    fetch('https://dnn-94of.onrender.com/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+    })
+    .then(r => r.json())
+    .then(d => {
+        if (d.api_key) {
+            const resBox = document.getElementById('api-result');
+            resBox.style.display = 'block';
+            resBox.innerText = '✅ SUCCESS:\n\n' + d.api_key;
+            this.innerText = 'Generate API Key';
+        } else {
+            alert(d.error || 'Signup failed');
+            this.innerText = 'Generate API Key';
+        }
+    })
+    .catch(e => { alert('Error: ' + e.message); this.innerText = 'Generate API Key'; });
+};
+</script>
+</body>
+</html>

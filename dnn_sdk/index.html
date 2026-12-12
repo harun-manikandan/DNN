@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DNN | Dynamic Neural Network SDK</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#fff;--text:#0a0a0a;--muted:#737373;--border:#e5e5e5;--surface:#fafafa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;font-size:15px}
+.container{max-width:880px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border)}
+.logo{font-weight:700;font-size:17px;letter-spacing:-0.02em}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+.nav-links a:hover{color:var(--text)}
+.btn{padding:9px 18px;background:var(--text);color:#fff;text-decoration:none;border-radius:6px;font-size:14px;font-weight:500;border:none;cursor:pointer;font-family:inherit}
+.hero{text-align:center;padding:60px 0 40px}
+.hero h1{font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-bottom:14px}
+.hero p{font-size:16px;color:var(--muted);max-width:480px;margin:0 auto 32px}
+.signup{max-width:420px;margin:0 auto;background:var(--surface);padding:24px;border-radius:12px;border:1px solid var(--border);text-align:left}
+.signup h3{font-size:15px;margin-bottom:14px}
+.signup label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:8px}
+.signup input{width:100%;padding:13px;border:1px solid var(--border);border-radius:6px;font-size:15px;margin-bottom:14px;font-family:inherit;outline:none}
+.signup input:focus{border-color:var(--text)}
+.signup button{width:100%;padding:13px;font-size:15px}
+.result{margin-top:16px;padding:14px;background:#0a0a0a;color:#fff;border-radius:6px;font-family:'SF Mono',Monaco,monospace;font-size:13px;word-break:break-all;display:none}
+.features{padding:50px 0;border-top:1px solid var(--border);margin-top:50px}
+.sec-title{font-size:18px;font-weight:600;margin-bottom:24px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:42px}}
+.card{border:1px solid var(--border);border-radius:8px;padding:20px;background:var(--surface)}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{font-size:13px;color:var(--muted)}
+.code{background:#0a0a0a;color:#f4f4f5;padding:18px;border-radius:8px;font-family:'SF Mono',Monaco,monospace;font-size:12px;overflow-x:auto;line-height:1.7}
+footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;font-size:12px;color:var(--muted);margin-top:40px}
+</style>
+</head>
+<body>
+<div class="container">
+<nav><div class="logo"><img src="/static/logo.png" alt="DNN" style="height:22px;width:auto;margin-right:8px;vertical-align:middle">DNN</div><div class="nav-links"><a href="#f">Features</a><a href="dashboard.html">Dashboard</a></div></nav>
+<section class="hero">
+<h1>The World's First<br>Neuroplastic AI SDK</h1>
+<p>A dynamic neural network that grows, prunes, and adapts on the fly. No static weights. No batches. Pure real-time intelligence.</p>
+<div class="signup">
+<h3>Get Your Free API Key</h3>
+<label for="email">Email</label>
+<input id="email" type="email" placeholder="you@company.com">
+<button id="btn" class="btn">Generate API Key</button>
+<div id="res" class="result"></div>
+</div>
+</section>
+<section id="f" class="features">
+<h2 class="sec-title">Built for the Edge</h2>
+<div class="grid">
+<div class="card"><h3>Dynamic Architecture</h3><p>Neurons spawn when confused and prune when redundant. Topology evolves with your data.</p></div>
+<div class="card"><h3>On-The-Fly Learning</h3><p>Zero epochs, zero batches. Weights update in milliseconds after every observation.</p></div>
+<div class="card"><h3>Cloud-Synced</h3><p>Save and load brains across devices. Your model persists in the cloud automatically.</p></div>
+</div>
+</section>
+<section class="features"><h2 class="sec-title">Quick Start</h2>
+<div class="code">from dnn import DNNClient<br><br>client = DNNClient(api_key="dnn_...")<br>brain = client.create_brain(3, 3)<br>brain.learn([0.5, 0.2, 0.8], target_idx=0)<br>client.save_brain(brain)</div>
+</section>
+<footer>&copy; 2026 HYNAWEB. Built by Harun.</footer>
+</div>
+<script>
+document.getElementById('btn').onclick=function(){
+var e=document.getElementById('email').value.trim();
+if(!e)return alert('Enter an email');
+this.innerText='Generating...';
+fetch('https://dnn-94of.onrender.com/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e})})
+.then(r=>r.json()).then(d=>{
+if(d.api_key){var r=document.getElementById('res');r.style.display='block';r.innerText='✅ '+d.api_key;this.innerText='Generate API Key';}
+else{alert(d.error||'Failed');this.innerText='Generate API Key';}
+}).catch(x=>{alert('Error: '+x.message);this.innerText='Generate API Key';});
+};
+</script>
+</body>
+</html>
