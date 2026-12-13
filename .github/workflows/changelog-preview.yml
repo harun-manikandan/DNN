@@ -1,0 +1,40 @@
+name: Preview changelog
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_name:
+        description: Preview label (the workflow appends -preview)
+        type: string
+        required: true
+        default: upcoming
+      release_ref:
+        description: Git tag or commit SHA to preview (HEAD uses the selected branch)
+        type: string
+        required: true
+        default: HEAD
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: necoz-oss/changelog-bot@fe97d2f1a2108f5ba135266ee88477a2a48faf69 # v0.14.0
+        with:
+          npm-version: '0.14.0'
+          base-branch: main
+          changelog-path: CHANGELOG.md
+          release-tag: ${{ inputs.release_ref }}
+          release-name: ${{ inputs.release_name }}-preview
+          language: en
+          audience: all
+          no-ai: 'true'
+          why: 'false'
+          dry-run: 'true'
