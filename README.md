@@ -87,7 +87,13 @@ Users are allocated **1,000 learning steps** per 30-day cycle on the free tier. 
 ---
 
 ## 🤝 Contributing & Changelog
-We are actively working on our documentation and automated changelogs. If you are interested in contributing or integrating automated changelog bots, please open an Issue or reach out to the HYNAWEB team!
+We are actively working on our documentation. If you are interested in contributing, please open an Issue or reach out to the HYNAWEB team!
+
+- In **Actions → Preview changelog**, select **Run workflow**. Choose a preview label and a Git ref (`HEAD` by default), then check the job log for the proposed Markdown.
+- Publishing a GitHub Release, including a prerelease, uses its tag and release notes to open a changelog pull request against `main`. Review the generated Markdown, edit it if needed, and merge it when ready.
+- Enable **Allow GitHub Actions to create and approve pull requests** under **Settings → Actions → General → Workflow permissions**.
+
+Changelogs are generated without an AI provider or API key using [changelog-bot](https://github.com/necoz-oss/changelog-bot).
 
 ---
 

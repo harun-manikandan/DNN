@@ -1,0 +1,40 @@
+name: Update changelog on release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: changelog-release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Use main for the PR checkout. The release tag only selects the history to summarize.
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: necoz-oss/changelog-bot@fe97d2f1a2108f5ba135266ee88477a2a48faf69 # v0.14.0
+        with:
+          npm-version: '0.14.0'
+          base-branch: main
+          changelog-path: CHANGELOG.md
+          release-tag: ${{ github.event.release.tag_name }}
+          release-name: ${{ github.event.release.tag_name }}
+          release-body: ${{ github.event.release.body }}
+          language: en
+          audience: all
+          no-ai: 'true'
+          why: 'false'
+          output: pull-request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
